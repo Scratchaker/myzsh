@@ -49,6 +49,19 @@ autotype() {
   xdotool type "$*"
 }
 
+en-to-es-kbd() { # Output text to type in an es_ES keyboard to an en_US configured OS
+  echo "$*" | python3 -c '
+import sys
+
+src = """`1234567890-=qwertyuiop[]\\asdfghjkl;\x27zxcvbnm,./~!@#$%^&*()_+QWERTYUIOP{}|ASDFGHJKL:"ZXCVBNM<>?"""
+dst = """º1234567890\x27¡qwertyuiop`+çasdfghjklñ´zxcvbnm,.-ª!"·$%&/()=?¿QWERTYUIOP^*ÇASDFGHJKLÑ¨ZXCVBNM;:_"""
+
+assert len(src) == len(dst), f"{len(src)} != {len(dst)}"
+table = str.maketrans(src, dst)
+print(sys.stdin.read().translate(table), end="")
+'
+}
+
 mkcd() {
     mkdir -p "$*"
     cd "$*"
