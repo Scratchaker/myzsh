@@ -9,9 +9,10 @@ alias rmdv='rm --recursive --force --verbose'
 alias hcat='bat --style=plain --pager=never'
 alias ff='fastfetch'
 alias nf='neofetch'
+alias neofetch='fastfetch --config neofetch'
 alias explorer.='xdg-open .'
 alias e.='(nohup xdg-open . >/dev/null 2>&1 &)'
-alias neofetch='fastfetch --config neofetch'
+alias r='trash'
 alias bios='systemctl reboot --firmware-setup'
 alias sourcezsh='source ~/.zshrc'
 alias homeserver='ssh pi@homeserver.local'
@@ -60,6 +61,7 @@ alias ldir="eza -lh --only-dirs --icons --header"                          # dir
 alias lla='eza -Alh  --icons --header'                                     # list and hidden files
 alias las='eza -A --icons --header'                                        # hidden files
 alias dir='eza -l -F -h --color=always --icons --header'
+alias l='ll'
 
 # tar aliases # From: https://github.com/ChrisTitusTech/mybash
 alias mktar='tar -cvf'
