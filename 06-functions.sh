@@ -35,6 +35,20 @@ extract() { # From: https://github.com/ChrisTitusTech/mybash
 		fi
 	done
 }
+
+autotype() {
+  if [ $# -eq 0 ]; then
+    echo "No argument provided."
+    return 1
+  fi
+  for i in 3 2 1; do
+    echo -ne "\rTyping in $i seconds..."
+    sleep 1
+  done
+  echo -e "\rTyping...              "
+  xdotool type "$*"
+}
+
 mkcd() {
     mkdir -p "$*"
     cd "$*"
