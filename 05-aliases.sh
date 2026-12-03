@@ -1,9 +1,10 @@
 # Other aliases
 alias snano='sudo nano'
-alias sedit='sudo ms-edit'
 alias svi='sudo vi'
 alias svim='sudo vim'
 alias snvim='sudo nvim'
+alias edit='$EDITOR'
+alias sedit='sudo $EDITOR'
 alias rmd='rm --recursive --force'
 alias rmdv='rm --recursive --force --verbose'
 alias hcat='bat --style=plain --pager=never'
