@@ -24,6 +24,7 @@ Dependig on what features you decide to add you may need some of the following d
 - Zoxide
 - eza
 - fzf
+- trash-cli
 - fastfetch
 - Distrobox
 - Any nerd font, see [here](https://www.nerdfonts.com/font-downloads).
@@ -34,17 +35,17 @@ Dependig on what features you decide to add you may need some of the following d
 
 **Debian/Ubuntu:**
 ```
-sudo apt install zsh git zoxide eza fzf fastfetch distrobox
+sudo apt install zsh git zoxide eza fzf trash-cli fastfetch distrobox
 ```
 
 **Fedora:**
 ```
-sudo dnf install zsh git zoxide eza fzf fastfetch distrobox
+sudo dnf install zsh git zoxide eza fzf trash-cli fastfetch distrobox
 ```
 
 **Arch Linux:**
 ```
-sudo pacman -S zsh git zoxide eza fzf fastfetch distrobox
+sudo pacman -S zsh git zoxide eza fzf trash-cli fastfetch distrobox
 ```
 
 </details>
