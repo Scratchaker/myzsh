@@ -104,13 +104,21 @@ unset script
 <details>
     <summary>Or automatically:</summary>
 
+Profile:
+
 ```
  [ -d "$HOME/.zshrc.d" ] && mv "$HOME/.zshrc.d" "$HOME/.zshrc.d.backup"
  mkdir -p "$HOME/.zshrc.d"
  for f in {01-OMZconfig,02-env,03-exports,04-evals,05-aliases,06-functions,07-path,08-prompt,09-toolsconfig,10-startup,11-distrobox,12-end}.sh; do
    curl -Lf "https://raw.githubusercontent.com/Scratchaker/myzsh/main/$f" -o "$HOME/.zshrc.d/$f"
  done
+```
+
+Loader:
+
+```
  cat << 'EOF' >> "$HOME/.zshrc"
+
 # Scratchaker/myzsh
 SCRIPTS_PATH="$HOME/.zshrc.d"
 for script in "$SCRIPTS_PATH"/*.sh; do [ -f "$script" ] && . "$script"; done; unset script
