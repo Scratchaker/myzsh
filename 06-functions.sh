@@ -166,7 +166,7 @@ androidapp(){ # Run android app in external device
     local IDLIST="$(adb shell cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER)"
     if [ "$?" -ne 0 ]; then return 1; fi
     local AAPPID="$(echo "$IDLIST" | grep '/' | cut -d'/' -f1 | tr -d ' \r\t' | sort -u | fzf --height 40% --layout=reverse)"
-    if [ "$?" -ne 0 ]; then return 1; fi
+    if [ "$?" -ne 0 ] || [ "$AAPPID" == "" ]; then return 1; fi
     (nohup scrcpy --new-display=1920x1080/200 --flex-display --no-vd-system-decorations --audio-source=output --turn-screen-off --stay-awake --keyboard=uhid --start-app="$AAPPID" &>/dev/null &)
 }
 
