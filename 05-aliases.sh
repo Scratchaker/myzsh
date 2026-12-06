@@ -10,7 +10,7 @@ alias rmdv='rm --recursive --force --verbose'
 if command -v batcat >/dev/null 2>&1 && ! command -v bat >/dev/null 2>&1; then
     alias bat='batcat'
 fi
-alias hcat='bat --style=plain --pager=never'
+alias hcat='bat --style=plain --paging=never'
 alias ff='fastfetch'
 alias nf='neofetch'
 alias neofetch='fastfetch --config neofetch'
