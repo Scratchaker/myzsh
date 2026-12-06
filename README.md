@@ -22,6 +22,7 @@ Dependig on what features you decide to add you may need some of the following d
     - zsh-syntax-highlighting
 - powerlevel10k
 - Zoxide
+- bat
 - eza
 - fzf
 - trash-cli
@@ -35,17 +36,17 @@ Dependig on what features you decide to add you may need some of the following d
 
 **Debian/Ubuntu:**
 ```
-sudo apt install zsh git zoxide eza fzf trash-cli fastfetch distrobox
+sudo apt install git unzip zsh zoxide eza unzip fzf trash-cli fastfetch distrobox
 ```
 
 **Fedora:**
 ```
-sudo dnf install zsh git zoxide eza fzf trash-cli fastfetch distrobox
+sudo dnf install git unzip zsh zoxide eza unzip fzf trash-cli fastfetch distrobox
 ```
 
 **Arch Linux:**
 ```
-sudo pacman -S zsh git zoxide eza fzf trash-cli fastfetch distrobox
+sudo pacman -S git unzip zsh zoxide eza unzip fzf trash-cli fastfetch distrobox
 ```
 
 </details>
