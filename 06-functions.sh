@@ -167,7 +167,23 @@ androidapp(){ # Run android app in external device
     if [ "$?" -ne 0 ]; then return 1; fi
     local AAPPID="$(echo "$IDLIST" | grep '/' | cut -d'/' -f1 | tr -d ' \r\t' | sort -u | fzf --height 40% --layout=reverse)"
     if [ "$?" -ne 0 ] || [ "$AAPPID" == "" ]; then return 1; fi
-    (nohup scrcpy --new-display=1920x1080/200 --flex-display --no-vd-system-decorations --audio-source=output --turn-screen-off --stay-awake --keyboard=uhid --start-app="+$AAPPID" &>/dev/null &)
+    if pgrep -x scrcpy >/dev/null 2>&1; then
+      (nohup scrcpy --new-display=1920x1080/200 --flex-display --no-vd-system-decorations --no-audio --turn-screen-off --stay-awake --keyboard=uhid --start-app="+$AAPPID" &>/dev/null &)
+    else
+      (nohup bash -c '
+      scrcpy --no-video --no-control --no-window --audio-source=output &
+      AUDIO_PID="$!"
+      sleep 1
+      while true; do
+        if ! [ "$(pgrep -x scrcpy | wc -l)" -gt 1 ]; then
+          kill "$AUDIO_PID"
+          break
+        fi
+        sleep 1
+      done
+      ' &>/dev/null &)
+      (nohup scrcpy --new-display=1920x1080/200 --flex-display --no-vd-system-decorations --no-audio --turn-screen-off --stay-awake --keyboard=uhid --start-app="+$AAPPID" &>/dev/null &)
+    fi
 }
 
 # Fuzzily detach an app
