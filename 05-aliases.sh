@@ -27,6 +27,7 @@ alias o='xdg-open'
 alias o.='xdg-open .'
 alias please='sudo'
 alias update-grub='sudo grub-mkconfig -o /boot/grub/grub.cfg'
+alias update-grub2='sudo grub-mkconfig -o /boot/grub2/grub.cfg'
 alias cls='clear'
 alias spanish='LC_ALL=es_ES.UTF-8 LANG=es_ES.UTF-8 LANGUAGE=es_ES.UTF-8 ' # To test software translation
 alias fixflatpak='systemctl --user restart xdg-document-portal.service; systemctl --user restart xdg-desktop-portal.service'
