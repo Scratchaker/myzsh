@@ -162,10 +162,13 @@ flatdetach() {
   (nohup flatpak run "$id" "$@" &>/dev/null &)
 }
 
-androidapp(){ # Run android app in external device
-    local IDLIST="$(adb shell cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER)"
+# Run android app in external device
+androidapp() {
+    adb wait-for-device
     if [ "$?" -ne 0 ]; then return 1; fi
-    local AAPPID="$(echo "$IDLIST" | grep '/' | cut -d'/' -f1 | tr -d ' \r\t' | sort -u | fzf --height 40% --layout=reverse)"
+    local IDLIST="$(scrcpy --list-apps 2>/dev/null | awk '/^[[:space:]]*[*-][[:space:]]+/ { line=$0; sub(/^[[:space:]]*[*-][[:space:]]+/, "", line); n=split(line, f, /[[:space:]]+/); if (n<2) next; id=f[n]; name=line; sub(/[[:space:]]+[^[:space:]]+$/, "", name); printf "%s\t%s\n", name, id }')"
+    if [ "$?" -ne 0 ]; then return 1; fi
+    local AAPPID="$(echo "$IDLIST" | sort -u | fzf --height 40% --layout=reverse --delimiter='\t' --with-nth=1 | cut -f2)"
     if [ "$?" -ne 0 ] || [ "$AAPPID" == "" ]; then return 1; fi
     if pgrep -x scrcpy >/dev/null 2>&1; then
       (nohup scrcpy --new-display=1920x1080/200 --flex-display --no-vd-system-decorations --no-audio --turn-screen-off --stay-awake --keyboard=uhid --start-app="+$AAPPID" &>/dev/null &)
