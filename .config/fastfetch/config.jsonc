@@ -160,6 +160,12 @@
             "text": "birth_install=$(stat -c %W /); current=$(date +%s); time_progression=$((current - birth_install)); days_difference=$((time_progression / 86400)); echo $days_difference days"
         },
         {
+            "type": "command",
+            "key": "{$4}├ \udb80\udced  in  \udb83\udec0  ",
+            "keyColor": "magenta",
+            "text": "linux_start_date=${linux_start_date:-'<Day you started in Linux (yyyy-mm-dd)>'}; echo $(( ( $(date -u +%s) - $(date -u -d \"$linux_start_date\" +%s) ) / 86400 )) days"
+        },
+        {
             "type": "custom",
             "format": "\u001b[90m╰───────────────────────────────────────────────────────────────────────────────╯"
         }
