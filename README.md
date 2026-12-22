@@ -49,7 +49,7 @@ sudo dnf install git unzip zsh zoxide eza bat fzf trash-cli fastfetch distrobox
 sudo pacman -S git unzip zsh zoxide eza bat fzf trash-cli fastfetch distrobox
 ```
 
-**Hombrew:**
+**Homebrew:**
 ```
 brew install git unzip zsh zoxide eza bat fzf trash-cli fastfetch distrobox
 ```
