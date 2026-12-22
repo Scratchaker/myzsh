@@ -2,7 +2,10 @@
 command -v fzf >/dev/null 2>&1 && eval "$(fzf --zsh)"
 
 # zoxide config
-command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init zsh --cmd cd)"
+if command -v zoxide >/dev/null 2>&1; then
+    eval "$(zoxide init zsh --cmd cd)"
+    [ "$(pwd)" != "$HOME" ] && __zoxide_hook # Make zoxide add directory to database when directly opening terminal to it
+fi
 
 # Prompt for installation when no packcage found
 # Debian/Ubuntu (apt)
