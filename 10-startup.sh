@@ -22,7 +22,7 @@ case "$(ps -o comm= -p $PPID 2>/dev/null)" in
 esac
 
 if [ "$RUN_FASTFETCH" -eq 1 ]; then
-	if [ -f /usr/bin/fastfetch ]; then
+	if command -v fastfetch >/dev/null 2>&1; then
         fastfetch
     fi
 fi
@@ -37,4 +37,3 @@ case "$(ps -o comm= -p $PPID 2>/dev/null)" in
         HISTFILE="$HOME/.zsh_history_$(ps -o comm= -p $PPID 2>/dev/null)"
         ;;
 esac
-
