@@ -14,17 +14,24 @@ alias hcat='bat --style=plain --paging=never'
 alias ff='fastfetch'
 alias nf='neofetch'
 alias neofetch='fastfetch --config neofetch'
-alias explorer.='xdg-open .'
-alias e.='(nohup xdg-open . >/dev/null 2>&1 &)'
 alias r='trash'
 alias bios='systemctl reboot --firmware-setup'
 alias sourcezsh='source ~/.zshrc'
 alias homeserver='ssh pi@homeserver.local'
 alias winapp='WINEPREFIX=~/.wine64 WINEARCH=win64 wine'
 alias testgpu='echo "============AUDIO TEST============"; speaker-test -t wav -c 2 -l 2; echo "===========RENDER TEST============"; timeout 10s mangohud __GL_SYNC_TO_VBLANK=0 vblank_mode=0 glxgears; echo "============NVIDIA-SMI============"; nvidia-smi'
-alias open='xdg-open'
-alias o='xdg-open'
-alias o.='xdg-open .'
+case "$(uname -s)" in
+    Linux)
+        alias open='xdg-open'
+        alias o='xdg-open'
+        alias o.='xdg-open .'
+        ;;
+    Darwin)
+        alias xdg-open='open'
+        alias o='open'
+        alias o.='open .'
+        ;;
+esac
 alias please='sudo'
 alias update-grub='sudo grub-mkconfig -o /boot/grub/grub.cfg'
 alias update-grub2='sudo grub-mkconfig -o /boot/grub2/grub.cfg'
