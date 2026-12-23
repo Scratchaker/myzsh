@@ -171,6 +171,8 @@ Then set `MesloLGS Nerd Font` font in your terminal configuration.
 
 *This won't work if you installed zsh with brew.*
 
+*Skip this step on macOS.*
+
 To change your default shell to zsh run:
 
 ```
