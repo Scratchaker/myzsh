@@ -51,7 +51,7 @@ sudo pacman -S git unzip zsh zoxide eza bat fzf trash-cli fastfetch distrobox
 
 **Homebrew:**
 ```
-brew install git unzip zsh zoxide eza bat fzf trash-cli fastfetch distrobox
+brew install git unzip zsh zoxide eza bat fzf trash-cli fastfetch
 ```
 
 </details>
@@ -152,8 +152,14 @@ Copy the `.config/fastfetch/config.jsonc` file in the repo to `~/.config/fastfet
 
 Automatically download and install MesloLG Nerd Font (or another of your preference):
 
+Linux:
 ```
 mkdir -p ~/.local/share/fonts/Meslo && curl -fL https://github.com/ryanoasis/nerd-fonts/releases/latest/download/Meslo.zip -o /tmp/Meslo.zip && unzip -o /tmp/Meslo.zip -d ~/.local/share/fonts/Meslo && fc-cache -fv
+```
+
+macOS:
+```
+mkdir -p ~/Library/Fonts/Meslo && curl -fL https://github.com/ryanoasis/nerd-fonts/releases/latest/download/Meslo.zip -o /tmp/Meslo.zip && unzip -o /tmp/Meslo.zip -d ~/Library/Fonts/Meslo
 ```
 
 Then set `MesloLGS Nerd Font` font in your terminal configuration.
@@ -164,6 +170,7 @@ Then set `MesloLGS Nerd Font` font in your terminal configuration.
 <summary><strong>Change shell</strong></summary>
 
 *This won't work if you installed zsh with brew.*
+
 To change your default shell to zsh run:
 
 ```
