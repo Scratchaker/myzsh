@@ -5,7 +5,7 @@ if [ -n "$SSH_TTY" ]; then
     RUN_FASTFETCH=0
 fi
 case "$(basename "$(ps -o comm= -p $PPID 2>/dev/null)")" in
-    guake|yakuake|dolphin|kate|vscode|code|codium)
+    guake|yakuake|dolphin|kate|vscode|code|codium|zsh)
         # Running inside an application where fastfetch should not appear (You may need to add more)
         RUN_FASTFETCH=0
         ;;
