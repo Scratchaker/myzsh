@@ -1,8 +1,10 @@
 # Other functions
+__LINUX_ONLY='[ "$(uname -s)" != "Linux" ] && { echo "Incompatible OS, use Linux." >&2; return 1; }'
+
 pyvenv() {
     local venvDir="${1:-venv}"
 
-    if [[ ! -d "$venvDir" ]]; then
+    if [ ! -d "$venvDir" ]; then
         echo "Creating venv at '$venvDir'..."
         python3 -m venv "$venvDir" || return 1
     fi
@@ -37,6 +39,7 @@ extract() { # From: https://github.com/ChrisTitusTech/mybash
 }
 
 autotype() {
+  eval "$__LINUX_ONLY"
   if [ $# -eq 0 ]; then
     echo "No argument provided."
     return 1
@@ -67,6 +70,7 @@ mkcd() {
     cd "$*"
 }
 cpp() {  # From: https://github.com/ChrisTitusTech/mybash
+    eval "$__LINUX_ONLY"
     set -e
     strace -q -ewrite cp -- "${1}" "${2}" 2>&1 |
     awk '{
@@ -145,10 +149,12 @@ aurcheck() {
 # Flatpak management functions
 # Find flatpak appid
 flatid() {
+  eval "$__LINUX_ONLY"
   flatpak list --app --columns=application | tail -n +1 | grep -i "$1" | head -1
 }
 # Run flatpak
 flatrun() {
+  eval "$__LINUX_ONLY"
   [ -z "$1" ] && return 1
   local id="$(flatpak list --app --columns=application | tail -n +1 | grep -i "$1" | head -1)"
   shift 1
@@ -156,6 +162,7 @@ flatrun() {
 }
 # Detach flatpak
 flatdetach() {
+  eval "$__LINUX_ONLY"
   [ -z "$1" ] && return 1
   local id="$(flatpak list --app --columns=application | tail -n +1 | grep -i "$1" | head -1)"
   shift 1
@@ -170,7 +177,7 @@ androidapp() {
     local IDLIST="$(scrcpy --list-apps 2>/dev/null | awk '/^[[:space:]]*[*-][[:space:]]+/ { line=$0; sub(/^[[:space:]]*[*-][[:space:]]+/, "", line); n=split(line, f, /[[:space:]]+/); if (n<2) next; id=f[n]; name=line; sub(/[[:space:]]+[^[:space:]]+$/, "", name); printf "%s\t%s\n", name, id }')"
     if [ "$?" -ne 0 ]; then return 1; fi
     local AAPPID="$(echo "$IDLIST" | sort -u | fzf --height 40% --layout=reverse --delimiter='\t' --with-nth=1 | cut -f2)"
-    if [ "$?" -ne 0 ] || [ "$AAPPID" == "" ]; then return 1; fi
+    if [ "$?" -ne 0 ] || [ -z "$AAPPID" ]; then return 1; fi
     if pgrep -x scrcpy >/dev/null 2>&1; then
       (nohup scrcpy --new-display=1920x1080/200 --flex-display --no-vd-system-decorations --no-audio --turn-screen-off --stay-awake --keyboard=uhid --video-bit-rate="$BITRATE" --start-app="+$AAPPID" &>/dev/null &)
     else
@@ -192,6 +199,7 @@ androidapp() {
 
 # Fuzzily detach an app
 apprun() {
+  eval "$__LINUX_ONLY"
   local -a files
   local dir file app
   while IFS= read -r dir; do
@@ -231,6 +239,7 @@ _pkg_manager() { # Detect packcage manager
 }
 
 pkgif() { # PacKaGe Install Fuzzyly
+  eval "$__LINUX_ONLY"
   local mgr
   mgr=$(_pkg_manager)
   case "$mgr" in
@@ -254,6 +263,7 @@ pkgif() { # PacKaGe Install Fuzzyly
 }
 
 pkgrf() { # PacKaGe Remove Fuzzyly
+  eval "$__LINUX_ONLY"
   local mgr
   mgr=$(_pkg_manager)
   case "$mgr" in
@@ -277,6 +287,7 @@ pkgrf() { # PacKaGe Remove Fuzzyly
 }
 
 pkgpf() { # PacKaGe Purge Fuzzyly
+  eval "$__LINUX_ONLY"
   local mgr
   mgr=$(_pkg_manager)
   case "$mgr" in
@@ -301,6 +312,7 @@ pkgpf() { # PacKaGe Purge Fuzzyly
 
 # Make .desktop file for an item
 mkdesktop() {
+  eval "$__LINUX_ONLY"
   # Check if arguments are passed
   if [ -z "$*" ]; then
       echo "Usage: mkdesktop <path(s)>" >&2
