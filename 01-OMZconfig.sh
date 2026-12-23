@@ -21,3 +21,12 @@ ZSH_AUTOSUGGEST_STRATEGY=(completion)
 setopt NO_NOMATCH
 # Disable hystory save if command starts with space
 setopt HIST_IGNORE_SPACE
+
+# Homebrew config
+for brew_bin in "$HOME/.linuxbrew/bin/brew" "/home/linuxbrew/.linuxbrew/bin/brew" "/usr/local/bin/brew" "/opt/homebrew/bin/brew"; do
+    if [ -x "$brew_bin" ]; then
+        eval "$("$brew_bin" shellenv)"
+        break
+    fi
+done
+unset brew_bin
