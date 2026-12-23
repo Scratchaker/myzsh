@@ -5,7 +5,7 @@ if [ -n "$SSH_TTY" ]; then
     RUN_FASTFETCH=0
 fi
 case "$(basename "$(ps -o comm= -p $PPID 2>/dev/null)")" in
-    guake|yakuake|dolphin|kate|code|codium)
+    guake|yakuake|dolphin|kate|vscode|code|codium)
         # Running inside an application where fastfetch should not appear (You may need to add more)
         RUN_FASTFETCH=0
         ;;
@@ -33,7 +33,7 @@ if [[ -n "$CONTAINER_ID" ]]; then
 fi
 # Use a separate history file in some applications (You may need to add more)
 case "$(basename "$(ps -o comm= -p $PPID 2>/dev/null)")" in
-    dolphin|kate|code|codium)
+    dolphin|kate|vscode|code|codium)
         HISTFILE="$HOME/.zsh_history_$(basename "$(ps -o comm= -p $PPID 2>/dev/null)")"
         ;;
 esac
