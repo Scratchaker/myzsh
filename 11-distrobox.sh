@@ -26,6 +26,7 @@ if [[ -n "$CONTAINER_ID" ]]; then
 else
     # In host
     ubuntu-box() {
+        eval "$__LINUX_ONLY"
         if [ $# -eq 0 ]; then
             distrobox enter ubuntu
         else
@@ -33,6 +34,7 @@ else
         fi
     }
     debian-box() {
+        eval "$__LINUX_ONLY"
         if [ $# -eq 0 ]; then
             distrobox enter debian
         else
@@ -40,6 +42,7 @@ else
         fi
     }
     fedora-box() {
+        eval "$__LINUX_ONLY"
         if [ $# -eq 0 ]; then
             distrobox enter fedora
         else
@@ -47,6 +50,7 @@ else
         fi
     }
     arch-box() {
+        eval "$__LINUX_ONLY"
         if [ $# -eq 0 ]; then
             distrobox enter arch
         else
