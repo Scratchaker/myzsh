@@ -12,7 +12,7 @@ pyvenv() {
     source "$venvDir/bin/activate"
 }
 detach() {
-    (nohup "$@" &>/dev/null &)
+    (nohup "$@" >/dev/null 2>&1 &)
 }
 extract() { # From: https://github.com/ChrisTitusTech/mybash
 	for archive in "$@"; do
@@ -147,7 +147,7 @@ flatdetach() {
   [ -z "$1" ] && return 1
   local id="$(flatpak list --app --columns=application | tail -n +1 | grep -i "$1" | head -1)"
   shift 1
-  (nohup flatpak run "$id" "$@" &>/dev/null &)
+  (nohup flatpak run "$id" "$@" >/dev/null 2>&1 &)
 }
 
 # Run android app in external device
@@ -160,7 +160,7 @@ androidapp() {
     local AAPPID="$(echo "$IDLIST" | sort -u | fzf --height 40% --layout=reverse --delimiter='\t' --with-nth=1 | cut -f2)"
     if [ "$?" -ne 0 ] || [ -z "$AAPPID" ]; then return 1; fi
     if pgrep -x scrcpy >/dev/null 2>&1; then
-      (nohup scrcpy --new-display=1920x1080/200 --flex-display --no-vd-system-decorations --no-audio --turn-screen-off --stay-awake --keyboard=uhid --video-bit-rate="$BITRATE" --start-app="+$AAPPID" &>/dev/null &)
+      (nohup scrcpy --new-display=1920x1080/200 --flex-display --no-vd-system-decorations --no-audio --turn-screen-off --stay-awake --keyboard=uhid --video-bit-rate="$BITRATE" --start-app="+$AAPPID" >/dev/null 2>&1 &)
     else
       (nohup bash -c '
       scrcpy --no-video --no-control --no-window --audio-source=output &
@@ -173,8 +173,8 @@ androidapp() {
         fi
         sleep 1
       done
-      ' &>/dev/null &)
-      (nohup scrcpy --new-display=1920x1080/200 --flex-display --no-vd-system-decorations --no-audio --turn-screen-off --stay-awake --keyboard=uhid --video-bit-rate="$BITRATE" --start-app="+$AAPPID" &>/dev/null &)
+      ' >/dev/null 2>&1 &)
+      (nohup scrcpy --new-display=1920x1080/200 --flex-display --no-vd-system-decorations --no-audio --turn-screen-off --stay-awake --keyboard=uhid --video-bit-rate="$BITRATE" --start-app="+$AAPPID" >/dev/null 2>&1 &)
     fi
 }
 
@@ -205,36 +205,36 @@ apprun() {
   )"
 
   [[ -n "$app" ]] || return
-  (nohup gio launch "$app" "$@" &>/dev/null &)
+  (nohup gio launch "$app" "$@" >/dev/null 2>&1 &)
 }
 
 # Packcage manager functions
-_pkg_manager() { # Detect packcage manager
-  if command -v yay &>/dev/null; then echo "yay"
-  elif command -v paru &>/dev/null; then echo "paru"
-  elif command -v pacman &>/dev/null; then echo "pacman"
-  elif command -v apt &>/dev/null; then echo "apt"
-  elif command -v dnf &>/dev/null; then echo "dnf"
-  else echo ""
-  fi
+__pkg_manager() { # Detect packcage manager
+  [ -n "$pkg_mgr" ] && echo "$pkg_mgr" && return
+  local mgr
+  for mgr in brew yay paru pacman apt dnf; do
+    command -v "$mgr" >/dev/null 2>&1 && echo "$mgr" && break
+  done
 }
 
 pkgif() { # PacKaGe Install Fuzzyly
-  eval "$__LINUX_ONLY"
   local mgr
-  mgr=$(_pkg_manager)
+  mgr=$(__pkg_manager)
   case "$mgr" in
+    brew)
+      { brew formulae; brew casks; } | fzf --multi --preview 'brew info {1}' --preview-window=down:75% | xargs -ro brew install
+      ;;
     yay|paru)
       "$mgr" -Slq | sort -u | fzf --multi --preview "$mgr -Sii {1}" --preview-window=down:75% | xargs -ro "$mgr" -S
       ;;
     pacman)
-      pacman -Ssq | sort -u | fzf --multi --preview "pacman -Si {1} 2>/dev/null || pacman -Qi {1} 2>/dev/null" --preview-window=down:75% | xargs -ro sudo pacman -S
+      "$mgr" -Slq | sort -u | fzf --multi --preview "$mgr -Sii {1}" --preview-window=down:75% | xargs -ro sudo pacman -S
       ;;
     apt)
       apt-cache pkgnames | fzf --multi --preview "apt-cache show {1} 2>/dev/null" --preview-window=down:75% | xargs -ro sudo apt install
       ;;
     dnf)
-      dnf repoquery --available -q 2>/dev/null | fzf --multi --preview "dnf info {1} 2>/dev/null" --preview-window=down:75% | xargs -ro sudo dnf install
+      dnf repoquery --available -q --qf '%{name}\n' | fzf --multi --preview "dnf info {1} 2>/dev/null" --preview-window=down:75% | xargs -ro sudo dnf install
       ;;
     *)
       echo "No supported package manager found."
@@ -244,21 +244,23 @@ pkgif() { # PacKaGe Install Fuzzyly
 }
 
 pkgrf() { # PacKaGe Remove Fuzzyly
-  eval "$__LINUX_ONLY"
   local mgr
-  mgr=$(_pkg_manager)
+  mgr=$(__pkg_manager)
   case "$mgr" in
+    brew)
+      { brew list --formula; brew list --cask; } | fzf --multi --preview 'brew info {1}' --preview-window=down:75% | xargs -ro brew uninstall
+      ;;
     yay|paru)
-      "$mgr" -Qq | fzf --multi --preview "$mgr -Si {1} 2>/dev/null || $mgr -Qi {1} 2>/dev/null" --preview-window=down:75% | xargs -ro "$mgr" -R
+      "$mgr" -Qq | fzf --multi --preview "$mgr -Qi {1} 2>/dev/null" --preview-window=down:75% | xargs -ro "$mgr" -R
       ;;
     pacman)
-      pacman -Qq | fzf --multi --preview "pacman -Si {1} 2>/dev/null || pacman -Qi {1} 2>/dev/null" --preview-window=down:75% | xargs -ro sudo pacman -R
+      "$mgr" -Qq | fzf --multi --preview "$mgr -Qi {1} 2>/dev/null" --preview-window=down:75% | xargs -ro sudo pacman -R
       ;;
     apt)
       dpkg-query -W -f='${Package}\n' | fzf --multi --preview "apt-cache show {1} 2>/dev/null" --preview-window=down:75% | xargs -ro sudo apt remove
       ;;
     dnf)
-      dnf list installed 2>/dev/null | awk 'NR>1 {print $1}' | cut -d. -f1 | fzf --multi --preview "dnf info {1} 2>/dev/null" --preview-window=down:75% | xargs -ro sudo dnf remove
+      dnf repoquery --installed -q --qf '%{name}\n' | fzf --multi --preview "dnf info {1} 2>/dev/null" --preview-window=down:75% | xargs -ro sudo dnf remove
       ;;
     *)
       echo "No supported package manager found."
@@ -268,21 +270,23 @@ pkgrf() { # PacKaGe Remove Fuzzyly
 }
 
 pkgpf() { # PacKaGe Purge Fuzzyly
-  eval "$__LINUX_ONLY"
   local mgr
-  mgr=$(_pkg_manager)
+  mgr=$(__pkg_manager)
   case "$mgr" in
+    brew)
+      { brew list --formula; brew list --cask; } | fzf --multi --preview 'brew info {1}' --preview-window=down:75% | xargs -ro brew uninstall
+      ;;
     yay|paru)
-      "$mgr" -Qq | fzf --multi --preview "$mgr -Si {1} 2>/dev/null || $mgr -Qi {1} 2>/dev/null" --preview-window=down:75% | xargs -ro "$mgr" -Rns
+      "$mgr" -Qq | fzf --multi --preview "$mgr -Qi {1} 2>/dev/null" --preview-window=down:75% | xargs -ro "$mgr" -Rns
       ;;
     pacman)
-      pacman -Qq | fzf --multi --preview "pacman -Si {1} 2>/dev/null || pacman -Qi {1} 2>/dev/null" --preview-window=down:75% | xargs -ro sudo pacman -Rns
+      "$mgr" -Qq | fzf --multi --preview "$mgr -Qi {1} 2>/dev/null" --preview-window=down:75% | xargs -ro sudo pacman -Rns
       ;;
     apt)
       dpkg-query -W -f='${Package}\n' | fzf --multi --preview "apt-cache show {1} 2>/dev/null" --preview-window=down:75% | xargs -ro sudo apt purge
       ;;
     dnf)
-      dnf list installed 2>/dev/null | awk 'NR>1 {print $1}' | cut -d. -f1 | fzf --multi --preview "dnf info {1} 2>/dev/null" --preview-window=down:75% | xargs -ro sudo dnf remove
+      dnf repoquery --installed -q --qf '%{name}\n' | fzf --multi --preview "dnf info {1} 2>/dev/null" --preview-window=down:75% | xargs -ro sudo dnf remove
       ;;
     *)
       echo "No supported package manager found."
