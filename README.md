@@ -27,7 +27,7 @@ Dependig on what features you decide to add you may need some of the following d
 - fzf
 - trash-cli
 - fastfetch
-- Distrobox
+- Distrobox (Linux only)
 - Any nerd font, see [here](https://www.nerdfonts.com/font-downloads).
 
 ## Installation
