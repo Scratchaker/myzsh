@@ -42,7 +42,6 @@ alias pacman-autoremove='sudo pacman -Rns $(pacman -Qdtq)'
 alias aperture="fastfetch --logo Aperture $(printf -- '--logo-color-%d blue ' {1..8})" # Why? I don't know
 
 # cd aliases
-alias z..='z ..'
 alias home='cd ~'
 alias cd..='cd ..'
 alias cd...='cd ../..'
