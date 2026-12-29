@@ -87,3 +87,13 @@ alias ungz='tar -xvzf'
 alias -s {pdf,epub,mobi,azw3,djvu,cbz,cbr,odt,ods,odp,odg,doc,xls,ppt,docx,xlsx,pptx,rtf,csv,html,htm,png,jpg,jpeg,gif,webp,bmp,tif,tiff,svg,heic,mp4,mkv,webm,avi,mov,m4v,flv,wmv,mpg,mpeg,3gp,ogv,mp3,flac,ogg,opus,wav,m4a,aac,wma,aiff,mka}='xdg-open'
 alias -s {txt,md,log,conf,cfg,ini,toml,yml,yaml,json,xml,csv}='${EDITOR:-vi}'
 alias -s {c,h,cpp,hpp,rs,go,java,lua}='${EDITOR:-vi}'
+
+# global aliases
+alias -g NOTIF='; notify-send -i utilities-terminal -a "Terminal" "Done" "Check your terminal"'
+alias -g NUL='>/dev/null 2>&1'
+alias -g LINES='| wc -l'
+alias -g LE='| less -R'
+alias -g CO='| wl-copy'
+alias -g GR='| grep'
+alias -g HE='| head'
+alias -g TA='| tail'
