@@ -7,9 +7,17 @@ alias edit='$EDITOR'
 alias sedit='sudo $EDITOR'
 alias rmd='rm -rf'
 alias rmdv='rm -rfv'
+
+# bat on Debian/Ubuntu
 if command -v batcat >/dev/null 2>&1 && ! command -v bat >/dev/null 2>&1; then
     alias bat='batcat'
 fi
+# python
+if ! command -v python >/dev/null 2>&1; then
+    alias python='python3'
+fi
+alias py='python'
+
 alias hcat='bat --style=plain --paging=never'
 alias ff='fastfetch'
 alias nf='neofetch'
@@ -20,6 +28,8 @@ alias sourcezsh='source ~/.zshrc'
 alias homeserver='ssh pi@homeserver.local'
 alias winapp='WINEPREFIX=~/.wine64 WINEARCH=win64 wine'
 alias testgpu='echo "============AUDIO TEST============"; speaker-test -t wav -c 2 -l 2; echo "===========RENDER TEST============"; timeout 10s mangohud __GL_SYNC_TO_VBLANK=0 vblank_mode=0 glxgears; echo "============NVIDIA-SMI============"; nvidia-smi'
+
+# open
 case "$(uname -s)" in
     Linux)
         alias open='xdg-open'
@@ -32,6 +42,7 @@ case "$(uname -s)" in
         alias o.='open .'
         ;;
 esac
+
 alias please='sudo'
 alias update-grub='sudo grub-mkconfig -o /boot/grub/grub.cfg'
 alias update-grub2='sudo grub-mkconfig -o /boot/grub2/grub.cfg'
