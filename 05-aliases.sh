@@ -52,26 +52,26 @@ alias cdq='builtin cd -q' # Change directory without triggering custom chpwd fun
 
 # ls aliases
 if command -v eza >/dev/null 2>&1; then
-    alias ls='eza -F -h --icons' # add colors and file type indicators
+    alias ls='eza --icons -F -hx' # add colors and file type indicators
 else
     alias ls='ls -Fh --color=always' # add colors and file type indicators
 fi
-alias la='eza -Alh --icons --header'                                       # show hidden files
-alias lx='eza -lh --sort=extension --icons --header'                       # sort by extension
-alias lk='eza -lh --total-size --sort=size --reverse --icons --header'     # sort by size
-alias lc='eza -lh --sort=changed --reverse --icons --header'               # sort by change time
-alias lu='eza -lh --sort=accessed --reverse --icons --header'              # sort by access time
-alias lr='eza -lh --recurse --icons --header'                              # recursive listing
-alias lt='eza -lh --sort=modified --reverse --icons --header'              # sort by date
-alias lm='eza -Alh --icons --header | less -R'                             # pipe through 'less'
-alias lw='eza -x -Ah --icons --header'                                     # wide/grid listing format
-alias ll='eza -l -F -h --icons --header'                                   # long listing format
-alias labc='eza -lh --sort=name --icons --header'                          # alphabetical sort
-alias lf="eza -lh --only-files --icons --header"                           # files only
-alias ldir="eza -lh --only-dirs --icons --header"                          # directories only
-alias lla='eza -Alh  --icons --header'                                     # list and hidden files
-alias las='eza -A --icons --header'                                        # hidden files
-alias dir='eza -l -F -h --icons --header'
+alias la='eza --icons --header -Alh'                                       # show hidden files
+alias lx='eza --sort=extension --icons --header -lh'                       # sort by extension
+alias lk='eza --total-size --sort=size --reverse --icons --header -lh'     # sort by size
+alias lc='eza --sort=changed --reverse --icons --header -lh'               # sort by change time
+alias lu='eza --sort=accessed --reverse --icons --header -lh'              # sort by access time
+alias lr='eza --recurse --icons --header -lh'                              # recursive listing
+alias lt='eza --sort=modified --reverse --icons --header -lh'              # sort by date
+alias lm='eza --icons --header -Alh | less -R'                             # pipe through 'less'
+alias lw='eza -x --icons --header -Ah'                                     # wide/grid listing format
+alias ll='eza --icons --header -l -F -h'                                   # long listing format
+alias labc='eza --sort=name --icons --header -lh'                          # alphabetical sort
+alias lf='eza --only-files --icons --header -lh'                           # files only
+alias ldir='eza --only-dirs --icons --header -lh'                          # directories only
+alias lla='eza  --icons --header -Alh'                                     # list and hidden files
+alias las='eza --icons --header -A'                                        # hidden files
+alias dir='eza --icons --header -l -F -h'
 alias l='ll'
 
 # tar aliases # From: https://github.com/ChrisTitusTech/mybash
@@ -90,6 +90,7 @@ alias -s {c,h,cpp,hpp,rs,go,java,lua}='${EDITOR:-vi}'
 # global aliases
 alias -g NOTIF='; notify-send -i utilities-terminal -a "Terminal" "Done" "Check your terminal"'
 alias -g NUL='>/dev/null 2>&1'
+alias -g ERR='>/dev/null'
 alias -g LINES='| wc -l'
 alias -g LE='| less -R'
 alias -g CO='| wl-copy'
