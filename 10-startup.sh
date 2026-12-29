@@ -11,6 +11,11 @@ case "$(basename "$(ps -o comm= -p $PPID 2>/dev/null)")" in
         ;;
 esac
 
+# Terminal window too small
+if [ "$(tput cols)" -lt 142 ] || [ "$(tput lines)" -lt 26 ]; then
+    RUN_FASTFETCH=0
+fi
+
 # Make dolphin terminal clear after changing directory
 case "$(basename "$(ps -o comm= -p $PPID 2>/dev/null)")" in
     dolphin)
@@ -20,6 +25,7 @@ case "$(basename "$(ps -o comm= -p $PPID 2>/dev/null)")" in
         }
         ;;
 esac
+
 
 if [ "$RUN_FASTFETCH" -eq 1 ]; then
 	if command -v fastfetch >/dev/null 2>&1; then
