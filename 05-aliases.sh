@@ -53,7 +53,7 @@ alias cdq='builtin cd -q' # Change directory without triggering custom chpwd fun
 
 # ls aliases
 if command -v eza >/dev/null 2>&1; then
-    alias ls='eza -F -h --icons --color=always' # add colors and file type indicators
+    alias ls='eza -F -h --icons' # add colors and file type indicators
 else
     alias ls='ls -Fh --color=always' # add colors and file type indicators
 fi
@@ -64,15 +64,15 @@ alias lc='eza -lh --sort=changed --reverse --icons --header'               # sor
 alias lu='eza -lh --sort=accessed --reverse --icons --header'              # sort by access time
 alias lr='eza -lh --recurse --icons --header'                              # recursive listing
 alias lt='eza -lh --sort=modified --reverse --icons --header'              # sort by date
-alias lm='eza -Alh --icons --header --color=always | less -R'              # pipe through 'less'
+alias lm='eza -Alh --icons --header | less -R'                             # pipe through 'less'
 alias lw='eza -x -Ah --icons --header'                                     # wide/grid listing format
-alias ll='eza -l -F -h --color=always --icons --header'                    # long listing format
+alias ll='eza -l -F -h --icons --header'                                   # long listing format
 alias labc='eza -lh --sort=name --icons --header'                          # alphabetical sort
 alias lf="eza -lh --only-files --icons --header"                           # files only
 alias ldir="eza -lh --only-dirs --icons --header"                          # directories only
 alias lla='eza -Alh  --icons --header'                                     # list and hidden files
 alias las='eza -A --icons --header'                                        # hidden files
-alias dir='eza -l -F -h --color=always --icons --header'
+alias dir='eza -l -F -h --icons --header'
 alias l='ll'
 
 # tar aliases # From: https://github.com/ChrisTitusTech/mybash
